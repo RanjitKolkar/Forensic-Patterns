@@ -40,6 +40,7 @@ body {
 .result-box {
     background-color: #111827;
     padding: 20px;
+    font-size: 42px;
     color:#b0bec5;
     border-radius: 12px;
     border-left: 5px solid #00e676;
@@ -65,27 +66,49 @@ with col1:
     <div class="big-card">
         <div class="icon">🚗</div>
         <div class="title">Tyre Mark Analysis</div>
-        <div class="subtitle">Identify tyre type & manufacturer</div>
+        <div class="subtitle">Upload tyre mark image</div>
     </div>
     """, unsafe_allow_html=True)
+
+    tyre_file = st.file_uploader(
+        "Upload Tyre Mark",
+        type=["jpg", "png", "jpeg"],
+        key="tyre",
+        label_visibility="collapsed"
+    )
 
 with col2:
     st.markdown("""
     <div class="big-card">
         <div class="icon">🖐️</div>
         <div class="title">Fingerprint Analysis</div>
-        <div class="subtitle">Minutiae & pattern classification</div>
+        <div class="subtitle">Upload fingerprint image</div>
     </div>
     """, unsafe_allow_html=True)
+
+    finger_file = st.file_uploader(
+        "Upload Fingerprint",
+        type=["jpg", "png", "jpeg"],
+        key="finger",
+        label_visibility="collapsed"
+    )
 
 with col3:
     st.markdown("""
     <div class="big-card">
         <div class="icon">🔬</div>
         <div class="title">Other Forensic Marks</div>
-        <div class="subtitle">Tool marks, shoe prints</div>
+        <div class="subtitle">Upload forensic mark</div>
     </div>
     """, unsafe_allow_html=True)
+
+    other_file = st.file_uploader(
+        "Upload Other Mark",
+        type=["jpg", "png", "jpeg"],
+        key="other",
+        label_visibility="collapsed"
+    )
+
 
 st.divider()
 
@@ -94,15 +117,22 @@ st.divider()
 # ---------------------------
 st.subheader("📤 Upload Forensic Evidence")
 
-evidence_type = st.selectbox(
-    "Select Evidence Type",
-    ["Tyre Mark", "Fingerprint", "Other"]
-)
+uploaded_file = None
+evidence_type = None
 
-uploaded_file = st.file_uploader(
-    "Upload Image",
-    type=["jpg", "png", "jpeg"]
-)
+if tyre_file:
+    evidence_type = "Tyre Mark"
+    uploaded_file = tyre_file
+
+elif finger_file:
+    evidence_type = "Fingerprint"
+    uploaded_file = finger_file
+
+elif other_file:
+    evidence_type = "Other"
+    uploaded_file = other_file
+
+
 
 if uploaded_file:
     image = Image.open(uploaded_file)
