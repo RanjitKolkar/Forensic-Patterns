@@ -32,7 +32,7 @@ body {
 .title {
     font-size: 22px;
     font-weight: bold;
-    color: #00e5ff;
+    color: #ed8032;
 }
 .subtitle {
     color: #b0bec5;
@@ -51,7 +51,7 @@ body {
 # ---------------------------
 # HEADER
 # ---------------------------
-st.markdown("<h1 style='color:#00e5ff;'>🧬 Forensic Evidence Analysis Dashboard</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='color:#ed8032;'>🧬 Forensic Evidence Analysis Dashboard</h1>", unsafe_allow_html=True)
 st.markdown("<p style='color:#b0bec5;'>Tyre Marks • Fingerprints • Forensic Patterns</p>", unsafe_allow_html=True)
 
 st.divider()
