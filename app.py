@@ -51,7 +51,7 @@ body {
 # ---------------------------
 # HEADER
 # ---------------------------
-st.markdown("<h1 style='color:#ed8032;'>🧬 Forensic Evidence Analysis Dashboard</h1>", unsafe_allow_html=True)
+st.markdown("<h1 style='color:#ed8032;'>🧬 AI Based Forensic Evidence Analysis Dashboard</h1>", unsafe_allow_html=True)
 st.markdown("<p style='color:#b0bec5;'>Tyre Marks • Fingerprints • Forensic Patterns</p>", unsafe_allow_html=True)
 
 st.divider()
