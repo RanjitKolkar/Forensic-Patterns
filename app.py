@@ -97,8 +97,8 @@ with col3:
     st.markdown("""
     <div class="big-card">
         <div class="icon">🔬</div>
-        <div class="title">Other Forensic Marks</div>
-        <div class="subtitle">Upload forensic mark</div>
+        <div class="title">Reconstrction</div>
+        <div class="subtitle">Upload raw forensic image</div>
     </div>
     """, unsafe_allow_html=True)
 
